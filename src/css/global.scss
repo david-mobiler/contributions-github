@@ -1,0 +1,161 @@
+/* stylelint-disable scss/operator-no-newline-after */
+@use 'sass:map';
+@use 'sass:math';
+@use './helpers' as *;
+@import './reset.css';
+
+@font-face {
+  font-family: Grotesque;
+  src: url('/fonts/basement-grotesque/BasementGrotesque-Black_v1.202.woff2')
+    format('woff2');
+}
+
+@font-face {
+  font-family: GeistMono;
+  src: url('/fonts/geist/GeistMono-Regular.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: AllianceExtraBold;
+  src: url('/fonts/alliance/alliance-no-1-extrabold.woff')
+    format('woff');
+}
+
+@font-face {
+  font-family: AllianceBold;
+  src: url('/fonts/alliance/alliance-no-1-bold.woff') format('woff');
+}
+
+@font-face {
+  font-family: Alliance;
+  src: url('/fonts/alliance/alliance-no-1-regular.woff')
+    format('woff');
+}
+
+@font-face {
+  font-family: Monaspace;
+  src: url('/fonts/monaspace/MonaspaceArgon-Regular.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: DSEGMINI7;
+  src: url('/fonts/dseg/DSEG7-Classic-MINI/DSEG7ClassicMini-Regular.woff2')
+    format('woff2');
+}
+@font-face {
+  font-family: DSEGMINI14;
+  src: url('/fonts/dseg/DSEG14-Classic-MINI/DSEG14ClassicMini-Regular.woff2')
+    format('woff2');
+}
+
+@font-face {
+  font-family: NightWatch;
+  src: url('/fonts/the-night-watch/TheNightWatch.woff2')
+    format('woff2');
+}
+
+@font-face {
+  font-family: Thunder;
+  src: url('/fonts/thunder/Thunder-BlackHC.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: SevenSeg;
+  src: url('/fonts/dseg/Seven\ Segment.ttf') format('truetype');
+}
+
+:root {
+  // Typography
+  --font-system:
+    -apple-system, blinkmacsystemfont, segoe ui, roboto, oxygen, ubuntu,
+    cantarell, fira sans, droid sans, helvetica neue, sans-serif;
+
+  // Colors
+  --theme-color: #39d353;
+  --theme-color-hover: #006d32;
+  --theme-color-on: #ff5f15;
+  --theme-color-off: #51210c;
+  --inspect-color: #f00;
+  --color-red: #f00;
+  --color-black: #000;
+  --color-white: #fff;
+  --color-gray: #0f0f0f;
+  --color-gray-lighter: #262626;
+  --color-shout-yellow: #ddfc23;
+  --font-body: GeistMono;
+
+  /* Duration */
+  --duration-slow: #{$duration * 1.5}s;
+  --duration-normal: #{$duration}s;
+  --duration-fast: #{math.div($duration, 2)}s;
+
+  // Transitions
+  --transition-quick: var(--duration-fast) cubic-bezier(0.25, 1, 0.5, 1);
+  --transition-slow: var(--duration-fast) cubic-bezier(0.25, 1, 0.5, 1);
+  --bg: #000;
+  --padding: 20px;
+  --border-radius: 25px;
+}
+
+html {
+  line-height: 1.5;
+  box-sizing: border-box;
+  text-rendering: geometricprecision;
+  -webkit-text-size-adjust: 100%;
+  -webkit-font-smoothing: antialiased;
+  -moz-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+
+  // tweak if site is light mode.
+  color-scheme: dark;
+  background-color: var(--color-black);
+
+  ::selection {
+    background: var(--theme-color);
+    color: black;
+  }
+}
+
+body {
+  position: relative;
+  z-index: 0;
+  font-family: var(--font-body);
+  transition: opacity var(--transition-quick);
+}
+
+body.inspect * {
+  outline: 1px solid var(--inspect-color) !important;
+}
+
+body:not(.user-is-tabbing) button:focus,
+body:not(.user-is-tabbing) input:focus,
+body:not(.user-is-tabbing) select:focus,
+body:not(.user-is-tabbing) textarea:focus {
+  outline: none;
+}
+
+// used in use-prevents-scroll hook
+
+html.no-scroll {
+  overflow: hidden;
+
+  body {
+    overflow: hidden;
+    touch-action: none;
+  }
+}
+
+.hidden {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.leva-c-kWgxhW {
+  position: absolute;
+  left: 5px;
+
+  * {
+    font-family: GeistMono;
+  }
+}
